@@ -1,7 +1,8 @@
 package io.github.hammerknife404.nosumagro;
 
-import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import io.github.hammerknife404.nosumagro.network.SummonAllyPayload;
+import io.redspace.ironsspellbooks.capabilities.magic.SummonManager;
+import io.redspace.ironsspellbooks.entity.mobs.IMagicSummon;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -97,11 +98,10 @@ public final class SummonAggroHandler {
      */
     @SubscribeEvent
     public static void onEntityTick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Mob mob) || !(mob instanceof IMagicSummon)
+        if (!(event.getEntity() instanceof Mob mob) || !(mob instanceof IMagicSummon summon)
                 || mob.level().isClientSide || mob.tickCount % CLEANUP_INTERVAL != 0) {
             return;
         }
-        IMagicSummon summon = (IMagicSummon) mob;
         Entity summoner = summon.getSummoner();
         UUID owner = playerOwner(mob, summoner);
         if (owner != null && summoner == null && Config.REMOVE_ORPHANS.get() && isOrphaned(mob, owner)) {
@@ -197,7 +197,7 @@ public final class SummonAggroHandler {
             return true;
         }
         try {
-            return !io.redspace.ironsspellbooks.capabilities.magic.SummonManager.getSummons(player).contains(summon.getUUID());
+            return !SummonManager.getSummons(player).contains(summon.getUUID());
         } catch (LinkageError e) {
             return false;
         }
