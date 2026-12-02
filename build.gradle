@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.140'
+    id 'net.neoforged.moddev' version '2.0.149'
 }
 
 // Only the Release workflow (RELEASE=true) builds the plain mod_version. Every other build is tagged
